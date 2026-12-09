@@ -1,0 +1,18 @@
+[Unit]
+Description=Tablero de Información de Muerte Materna
+After=network.target
+[Service]
+User=dashboardv1
+Group=dashboardv1
+WorkingDirectory=/opt/dashboard/releases/v1.0.0
+EnvironmentFile=/etc/dashboard-v1/app.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/dashboard/releases/v1.0.0/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8016 --workers 2 --threads 2 --timeout 120
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0027
+[Install]
+WantedBy=multi-user.target
